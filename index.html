@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATRIX LOGIN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes matrix-rain {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% {
+                text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
+            }
+            50% {
+                text-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00, 0 0 40px #00cc00;
+            }
+        }
+
+        @keyframes glitch {
+            0% {
+                text-shadow: 2px 0 #00ff00, -2px 0 #ff00ff;
+            }
+            14% {
+                text-shadow: 2px 0 #00ff00, -2px 0 #ff00ff;
+            }
+            15% {
+                text-shadow: -2px 0 #00ff00, 2px 0 #ff00ff;
+            }
+            49% {
+                text-shadow: -2px 0 #00ff00, 2px 0 #ff00ff;
+            }
+            50% {
+                text-shadow: 2px 0 #00ff00, -2px 0 #ff00ff;
+            }
+            100% {
+                text-shadow: 2px 0 #00ff00, -2px 0 #ff00ff;
+            }
+        }
+
+        @keyframes cursor-blink {
+            0%, 49%, 100% {
+                opacity: 1;
+            }
+            50%, 99% {
+                opacity: 0;
+            }
+        }
+
+        body {
+            background: #000000;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            z-index: -2;
+        }
+
+        .matrix-char {
+            position: absolute;
+            color: #00ff00;
+            opacity: 0.1;
+            font-weight: bold;
+            font-size: 14px;
+            animation: matrix-rain linear infinite;
+            pointer-events: none;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .panel {
+            width: 100%;
+            max-width: 450px;
+            background: linear-gradient(135deg, rgba(0, 30, 0, 0.8), rgba(0, 50, 0, 0.6));
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            padding: 50px 40px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3), inset 0 0 20px rgba(0, 255, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff00, transparent);
+            animation: glow-pulse 2s infinite;
+        }
+
+        .panel::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff00, transparent);
+            animation: glow-pulse 2s infinite 1s;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+            letter-spacing: 3px;
+            animation: glow-pulse 3s infinite;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: #00aa00;
+            margin-bottom: 40px;
+            opacity: 0.7;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #00ff00;
+            font-size: 12px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 20, 0, 0.9);
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            border-radius: 3px;
+            transition: all 0.3s;
+            box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.1);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5), inset 0 0 10px rgba(0, 255, 0, 0.2);
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        input::placeholder {
+            color: #006600;
+            opacity: 0.6;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 255, 0, 0.2);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.7);
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .message {
+            padding: 14px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            border-left: 3px solid;
+            animation: glow-pulse 2s infinite;
+            min-height: 20px;
+        }
+
+        .success {
+            background: rgba(0, 255, 0, 0.1);
+            color: #00ff00;
+            border-left-color: #00ff00;
+            box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.2);
+        }
+
+        .error {
+            background: rgba(255, 0, 0, 0.1);
+            color: #ff4444;
+            border-left-color: #ff4444;
+            box-shadow: inset 0 0 10px rgba(255, 0, 0, 0.2);
+        }
+
+        .system-status {
+            font-size: 11px;
+            color: #006600;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px dashed #00aa00;
+            opacity: 0.6;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        .admin-link {
+            margin-top: 25px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px dashed #00aa00;
+        }
+
+        .admin-link a {
+            color: #00ff00;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .admin-link a:hover {
+            text-shadow: 0 0 10px #00ff00;
+            cursor: pointer;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: #00ff00;
+            margin-left: 5px;
+            animation: cursor-blink 1s infinite;
+        }
+
+        @media (max-width: 768px) {
+            .panel {
+                padding: 35px 25px;
+            }
+
+            .title {
+                font-size: 22px;
+            }
+
+            input, button {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg" id="matrixBg"></div>
+
+    <div class="container">
+        <div class="panel">
+            <div class="title">
+                > LOGIN<span class="cursor"></span>
+            </div>
+            <p class="subtitle">ACCESO SEGURO AL SISTEMA</p>
+
+            <div id="loginMessage"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUser">Usuario:</label>
+                    <input type="text" id="loginUser" placeholder="Ingresa usuario" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPass">Contraseña:</label>
+                    <input type="password" id="loginPass" placeholder="Ingresa contraseña" required autocomplete="off">
+                </div>
+
+                <button type="submit">> CONECTAR</button>
+            </form>
+
+            <div class="admin-link">
+                <a href="admin.html">> IR AL PANEL ADMIN</a>
+            </div>
+
+            <div class="system-status">
+                [SISTEMA] Matrix Security v2.0<br>
+                [STATUS] Online<br>
+                [CONEXIÓN] Segura
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== BASE DE DATOS LOCAL ==========
+        const DB_KEY = 'matrix_login_db';
+
+        function initDB() {
+            if (!localStorage.getItem(DB_KEY)) {
+                const defaultDB = {
+                    users: [
+                        { username: 'admin', password: '1234' },
+                        { username: 'neo', password: 'theone' }
+                    ]
+                };
+                localStorage.setItem(DB_KEY, JSON.stringify(defaultDB));
+            }
+        }
+
+        function getDB() {
+            return JSON.parse(localStorage.getItem(DB_KEY)) || { users: [] };
+        }
+
+        // ========== MENSAJES ==========
+        function showMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.className = `message ${type}`;
+            element.innerHTML = `> ${message}`;
+            
+            setTimeout(() => {
+                element.textContent = '';
+                element.className = '';
+            }, 4000);
+        }
+
+        // ========== LOGIN ==========
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('loginUser').value;
+            const pass = document.getElementById('loginPass').value;
+            const db = getDB();
+
+            const userFound = db.users.find(u => u.username === user && u.password === pass);
+
+            if (userFound) {
+                showMessage('loginMessage', `ACCESO CONCEDIDO - Bienvenido ${user.toUpperCase()}`, 'success');
+                document.getElementById('loginForm').reset();
+                setTimeout(() => {
+                    window.location.href = 'inicio.html';
+                }, 1500);
+            } else {
+                showMessage('loginMessage', 'ACCESO DENEGADO - Credenciales inválidas', 'error');
+            }
+        });
+
+        // ========== EFECTO MATRIX FONDO ==========
+        function createMatrixRain() {
+            const bg = document.getElementById('matrixBg');
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            
+            for (let i = 0; i < 30; i++) {
+                const char = document.createElement('div');
+                char.className = 'matrix-char';
+                char.textContent = chars[Math.floor(Math.random() * chars.length)];
+                
+                const x = Math.random() * window.innerWidth;
+                const duration = 5 + Math.random() * 10;
+                const delay = Math.random() * 5;
+                
+                char.style.left = x + 'px';
+                char.style.animation = `matrix-rain ${duration}s linear ${delay}s infinite`;
+                
+                bg.appendChild(char);
+            }
+        }
+
+        // ========== INICIALIZAR ==========
+        initDB();
+        createMatrixRain();
+    </script>
+</body>
+</html>
