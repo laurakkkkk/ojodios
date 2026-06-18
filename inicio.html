@@ -5,56 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MATRIX INICIO</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         @keyframes matrix-rain {
-            0% {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-            10% {
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(100vh);
-                opacity: 0;
-            }
+            0% { transform: translateY(-100%); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
         }
 
         @keyframes glow-pulse {
-            0%, 100% {
-                text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
-            }
-            50% {
-                text-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00, 0 0 40px #00cc00;
-            }
+            0%, 100% { text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00; }
+            50% { text-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00, 0 0 40px #00cc00; }
         }
 
-        @keyframes cursor-blink {
-            0%, 49%, 100% {
-                opacity: 1;
-            }
-            50%, 99% {
-                opacity: 0;
-            }
-        }
-
-        @keyframes slide-in {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         body {
@@ -99,18 +66,6 @@
             margin-bottom: 30px;
             padding: 30px 0;
             border-bottom: 2px solid #00ff00;
-            position: relative;
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #00ff00, transparent);
-            animation: glow-pulse 2s infinite;
         }
 
         .header h1 {
@@ -120,21 +75,12 @@
             text-shadow: 0 0 10px #00ff00;
             letter-spacing: 3px;
             animation: glow-pulse 3s infinite;
-            margin-bottom: 10px;
         }
 
-        .header p {
+        .user-info {
             font-size: 12px;
             color: #00aa00;
-            opacity: 0.7;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        /* WALLET SECTION */
-        .wallet-section {
-            margin-bottom: 40px;
-            animation: slide-in 0.8s ease-out 0.1s both;
+            margin-top: 10px;
         }
 
         .wallet-card {
@@ -142,40 +88,9 @@
             border: 2px solid #00ff00;
             border-radius: 5px;
             padding: 30px;
-            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3), inset 0 0 20px rgba(0, 255, 0, 0.1);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
             position: relative;
-            overflow: hidden;
-        }
-
-        .wallet-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #00ff00, transparent);
-            animation: glow-pulse 2s infinite;
-        }
-
-        .wallet-header {
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 1px dashed #00aa00;
-        }
-
-        .wallet-header h2 {
-            font-size: 16px;
-            color: #00ff00;
-            text-shadow: 0 0 10px #00ff00;
-            letter-spacing: 2px;
-            margin-bottom: 5px;
-        }
-
-        .wallet-header p {
-            font-size: 11px;
-            color: #00aa00;
-            opacity: 0.7;
+            margin-bottom: 30px;
         }
 
         .wallet-content {
@@ -186,50 +101,19 @@
         }
 
         .wallet-icon {
-            width: 120px;
-            height: 80px;
-            filter: drop-shadow(0 0 10px rgba(0, 255, 0, 0.3));
-        }
-
-        .wallet-display {
-            flex: 1;
-        }
-
-        .wallet-label {
-            font-size: 11px;
-            color: #00aa00;
-            letter-spacing: 1px;
-            opacity: 0.7;
-            margin-bottom: 8px;
-            text-transform: uppercase;
+            width: 100px;
+            height: 70px;
         }
 
         .wallet-amount {
-            font-size: 32px;
+            font-size: 36px;
             color: #00ff00;
             font-weight: bold;
             text-shadow: 0 0 10px #00ff00;
-            letter-spacing: 2px;
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-        }
-
-        .currency {
-            font-size: 14px;
-            color: #00aa00;
-            opacity: 0.8;
-        }
-
-        .wallet-actions {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
         }
 
         .wallet-btn {
-            flex: 1;
-            min-width: 200px;
+            width: 100%;
             padding: 12px;
             background: rgba(0, 255, 0, 0.1);
             border: 1px solid #00ff00;
@@ -242,24 +126,7 @@
             letter-spacing: 2px;
             text-transform: uppercase;
             border-radius: 3px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .wallet-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 255, 0, 0.2);
-            transition: left 0.3s;
-            z-index: -1;
-        }
-
-        .wallet-btn:hover::before {
-            left: 100%;
+            margin-bottom: 10px;
         }
 
         .wallet-btn:hover {
@@ -267,20 +134,9 @@
             text-shadow: 0 0 10px #00ff00;
         }
 
-        /* BANCOS AVAL SECTION */
-        .section-title {
-            font-size: 14px;
-            color: #00ff00;
-            margin: 30px 0 20px 0;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            padding-bottom: 10px;
-            border-bottom: 1px dashed #00aa00;
-        }
-
         .banks-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
             gap: 15px;
             margin-bottom: 30px;
         }
@@ -290,41 +146,22 @@
             border: 2px solid #00ff00;
             border-radius: 5px;
             padding: 20px;
-            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3), inset 0 0 20px rgba(0, 255, 0, 0.1);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
             position: relative;
             transition: all 0.3s;
             cursor: pointer;
-            animation: slide-in 0.8s ease-out both;
-            overflow: hidden;
             text-align: center;
-        }
-
-        .bank-card:nth-child(1) { animation-delay: 0.2s; }
-        .bank-card:nth-child(2) { animation-delay: 0.25s; }
-        .bank-card:nth-child(3) { animation-delay: 0.3s; }
-        .bank-card:nth-child(4) { animation-delay: 0.35s; }
-        .bank-card:nth-child(5) { animation-delay: 0.4s; }
-        .bank-card:nth-child(6) { animation-delay: 0.45s; }
-
-        .bank-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #00ff00, transparent);
-            animation: glow-pulse 2s infinite;
+            overflow: hidden;
         }
 
         .bank-card:hover {
             background: linear-gradient(135deg, rgba(0, 60, 0, 0.9), rgba(0, 80, 0, 0.7));
-            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5), inset 0 0 20px rgba(0, 255, 0, 0.2);
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
             transform: translateY(-5px);
         }
 
         .bank-icon {
-            font-size: 28px;
+            font-size: 32px;
             margin-bottom: 10px;
             display: block;
         }
@@ -333,10 +170,8 @@
             font-size: 12px;
             color: #00ff00;
             font-weight: bold;
-            letter-spacing: 0.5px;
         }
 
-        /* MODALES */
         .modal {
             display: none;
             position: fixed;
@@ -346,12 +181,6 @@
             width: 100%;
             height: 100%;
             background-color: rgba(0, 0, 0, 0.8);
-            animation: fadeIn 0.3s;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
         }
 
         .modal.active {
@@ -365,39 +194,18 @@
             border: 2px solid #00ff00;
             border-radius: 5px;
             padding: 40px;
-            max-width: 450px;
+            max-width: 500px;
             width: 90%;
             box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
             position: relative;
-            animation: slideUp 0.4s ease-out;
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .modal-content::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #00ff00, transparent);
-            animation: glow-pulse 2s infinite;
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal h2 {
             font-size: 18px;
             color: #00ff00;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
             letter-spacing: 1px;
             text-shadow: 0 0 10px #00ff00;
         }
@@ -405,8 +213,7 @@
         .modal p {
             font-size: 12px;
             color: #00aa00;
-            margin-bottom: 25px;
-            opacity: 0.8;
+            margin-bottom: 20px;
         }
 
         .close-btn {
@@ -418,14 +225,6 @@
             color: #00ff00;
             font-size: 28px;
             cursor: pointer;
-            width: auto;
-            padding: 0;
-            transition: all 0.3s;
-        }
-
-        .close-btn:hover {
-            text-shadow: 0 0 10px #00ff00;
-            transform: scale(1.2);
         }
 
         .form-group {
@@ -439,24 +238,6 @@
             margin-bottom: 8px;
             letter-spacing: 1px;
             text-transform: uppercase;
-            opacity: 0.8;
-        }
-
-        .phone-input-group {
-            display: flex;
-            gap: 10px;
-        }
-
-        .country-code {
-            background: rgba(0, 20, 0, 0.9);
-            border: 1px solid #00ff00;
-            color: #00ff00;
-            padding: 12px;
-            border-radius: 3px;
-            width: 70px;
-            font-family: 'Courier New', monospace;
-            font-size: 13px;
-            text-align: center;
         }
 
         input {
@@ -468,20 +249,12 @@
             font-family: 'Courier New', monospace;
             font-size: 13px;
             border-radius: 3px;
-            transition: all 0.3s;
-            box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.1);
         }
 
         input:focus {
             outline: none;
             border-color: #00ff00;
-            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5), inset 0 0 10px rgba(0, 255, 0, 0.2);
-            text-shadow: 0 0 5px #00ff00;
-        }
-
-        input::placeholder {
-            color: #006600;
-            opacity: 0.6;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
         }
 
         button {
@@ -498,24 +271,7 @@
             letter-spacing: 2px;
             text-transform: uppercase;
             border-radius: 3px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 255, 0, 0.2);
-            transition: left 0.3s;
-            z-index: -1;
-        }
-
-        button:hover::before {
-            left: 100%;
+            margin-bottom: 10px;
         }
 
         button:hover {
@@ -523,49 +279,52 @@
             text-shadow: 0 0 10px #00ff00;
         }
 
-        button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        /* OTP SCREEN */
-        .otp-screen {
-            display: none;
-        }
-
-        .otp-screen.active {
-            display: block;
-        }
-
-        .otp-code-display {
+        .usdt-box {
             background: rgba(0, 50, 0, 0.7);
             border: 2px solid #00ff00;
             border-radius: 5px;
-            padding: 25px;
-            text-align: center;
+            padding: 20px;
             margin-bottom: 20px;
-            min-height: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+            text-align: center;
+        }
+
+        .usdt-address {
+            font-size: 12px;
+            color: #00ff00;
+            word-break: break-all;
+            font-family: monospace;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .warning-box {
+            background: rgba(0, 100, 0, 0.3);
+            border: 2px solid #ffff00;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .warning-box h3 {
+            color: #ffff00;
+            font-size: 13px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .warning-box p {
+            color: #00ff00;
+            font-size: 12px;
+            line-height: 1.6;
         }
 
         .otp-code {
-            font-size: 36px;
+            font-size: 32px;
             font-weight: bold;
             color: #00ff00;
             letter-spacing: 5px;
             text-shadow: 0 0 10px #00ff00;
             font-family: 'Courier New', monospace;
-        }
-
-        .otp-loading {
-            display: none;
-            text-align: center;
-            font-size: 13px;
-            color: #00aa00;
-            margin-bottom: 20px;
         }
 
         .spinner {
@@ -580,100 +339,30 @@
             vertical-align: middle;
         }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .timer {
-            text-align: center;
-            font-size: 12px;
+        .section-title {
+            font-size: 14px;
             color: #00ff00;
-            margin-top: 15px;
-            opacity: 0.8;
-        }
-
-        /* RECHARGE BANKS GRID */
-        #rechargebanksGrid {
-            display: grid !important;
-            grid-template-columns: 1fr 1fr !important;
-            gap: 10px !important;
-            margin-top: 20px !important;
-        }
-
-        #rechargebanksGrid button {
-            margin: 0 !important;
-        }
-
-        .footer {
-            text-align: center;
-            padding: 20px 0;
-            border-top: 1px dashed #00aa00;
-            margin-top: 40px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: #00ff00;
-            text-decoration: none;
-            font-size: 12px;
-            letter-spacing: 1px;
-            transition: all 0.3s;
-            padding: 8px 15px;
-            border: 1px solid rgba(0, 255, 0, 0.3);
-            border-radius: 3px;
-        }
-
-        .footer-links a:hover {
+            margin: 40px 0 20px 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
             text-shadow: 0 0 10px #00ff00;
-            border-color: #00ff00;
-            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
         }
 
         .logout-btn {
             background: rgba(255, 0, 0, 0.2);
-            border-color: #ff4444 !important;
+            border-color: #ff4444;
             color: #ff4444;
         }
 
         .logout-btn:hover {
-            text-shadow: 0 0 10px #ff4444 !important;
-            border-color: #ff4444 !important;
-            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3) !important;
+            box-shadow: 0 0 15px rgba(255, 68, 68, 0.7);
         }
 
         @media (max-width: 768px) {
-            .header h1 {
-                font-size: 28px;
-            }
-
-            .wallet-content {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .wallet-actions {
-                flex-direction: column;
-            }
-
-            .banks-grid {
-                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            }
-
-            .footer-links {
-                flex-direction: column;
-            }
-
-            .footer-links a {
-                width: 100%;
-                text-align: center;
-            }
+            .header h1 { font-size: 28px; }
+            .wallet-content { flex-direction: column; }
+            .modal-content { padding: 25px; }
+            .banks-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
         }
     </style>
 </head>
@@ -682,176 +371,126 @@
 
     <div class="container">
         <div class="header">
-            <h1>> INICIO<span style="display: inline-block; width: 2px; height: 1em; background: #00ff00; margin-left: 5px; animation: cursor-blink 1s infinite;"></span></h1>
-            <p>Bienvenido al sistema Matrix</p>
+            <h1>> INICIO</h1>
+            <div class="user-info">Usuario: <span id="currentUser">-</span></div>
         </div>
 
-        <!-- WALLET SECTION -->
-        <div class="wallet-section">
-            <div class="wallet-card">
-                <div class="wallet-header">
-                    <h2>> WALLET</h2>
-                    <p>Saldo digital</p>
-                </div>
-                
-                <div class="wallet-content">
-                    <svg class="wallet-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="10" y="25" width="80" height="50" rx="5" fill="none" stroke="#00ff00" stroke-width="2"/>
-                        <rect x="15" y="30" width="12" height="12" fill="none" stroke="#00ff00" stroke-width="1"/>
-                        <line x1="17" y1="32" x2="25" y2="32" stroke="#00ff00" stroke-width="0.5"/>
-                        <line x1="17" y1="34" x2="25" y2="34" stroke="#00ff00" stroke-width="0.5"/>
-                        <line x1="17" y1="36" x2="25" y2="36" stroke="#00ff00" stroke-width="0.5"/>
-                        <line x1="17" y1="38" x2="25" y2="38" stroke="#00ff00" stroke-width="0.5"/>
-                        <rect x="15" y="50" width="70" height="8" fill="#00aa00" opacity="0.3"/>
-                        <line x1="15" y1="52" x2="85" y2="52" stroke="#00aa00" stroke-width="0.5"/>
-                        <line x1="15" y1="54" x2="85" y2="54" stroke="#00aa00" stroke-width="0.5"/>
-                        <line x1="15" y1="56" x2="85" y2="56" stroke="#00aa00" stroke-width="0.5"/>
-                    </svg>
+        <!-- WALLET -->
+        <div class="wallet-card">
+            <h2 style="color: #00ff00; margin-bottom: 20px;">> WALLET</h2>
+            
+            <div class="wallet-content">
+                <svg class="wallet-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="25" width="80" height="50" rx="5" fill="none" stroke="#00ff00" stroke-width="2"/>
+                    <rect x="15" y="30" width="12" height="12" fill="none" stroke="#00ff00" stroke-width="1"/>
+                    <line x1="17" y1="32" x2="25" y2="32" stroke="#00ff00" stroke-width="0.5"/>
+                    <line x1="17" y1="34" x2="25" y2="34" stroke="#00ff00" stroke-width="0.5"/>
+                    <line x1="17" y1="36" x2="25" y2="36" stroke="#00ff00" stroke-width="0.5"/>
+                    <line x1="17" y1="38" x2="25" y2="38" stroke="#00ff00" stroke-width="0.5"/>
+                    <rect x="15" y="50" width="70" height="8" fill="#00aa00" opacity="0.3"/>
+                    <line x1="15" y1="52" x2="85" y2="52" stroke="#00aa00" stroke-width="0.5"/>
+                    <line x1="15" y1="54" x2="85" y2="54" stroke="#00aa00" stroke-width="0.5"/>
+                    <line x1="15" y1="56" x2="85" y2="56" stroke="#00aa00" stroke-width="0.5"/>
+                </svg>
 
-                    <div class="wallet-display">
-                        <div class="wallet-label">Saldo Actual</div>
-                        <div class="wallet-amount">
-                            <span id="walletValue">0</span>
-                            <span class="currency">COP</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="wallet-actions">
-                    <button class="wallet-btn" onclick="editWallet()">> EDITAR SALDO</button>
-                    <button class="wallet-btn" onclick="openRechargeModal()">> RECARGAR</button>
+                <div>
+                    <div style="font-size: 11px; color: #00aa00; margin-bottom: 8px; text-transform: uppercase;">Saldo Actual</div>
+                    <div class="wallet-amount"><span id="walletValue">0</span> USDT</div>
                 </div>
             </div>
+
+            <button class="wallet-btn" onclick="openRechargeModal()">> RECARGAR WALLET</button>
         </div>
 
-        <!-- BANCOS AVAL -->
-        <h3 class="section-title">> Bancos Aval - OTP</h3>
+        <!-- BANCOS - OTP -->
+        <h2 class="section-title">> BANCOS - OTP</h2>
         <div class="banks-grid" id="banksGrid"></div>
 
-        <div class="footer">
-            <div class="footer-links">
-                <a href="admin.html">> IR AL ADMIN</a>
-                <a href="login.html" class="logout-btn">> CERRAR SESIÓN</a>
-            </div>
-        </div>
+        <!-- LOGOUT -->
+        <button class="wallet-btn logout-btn" onclick="logout()">> CERRAR SESIÓN</button>
     </div>
 
-    <!-- MODAL EDITAR WALLET -->
-    <div class="modal" id="walletModal">
-        <div class="modal-content">
-            <button class="close-btn" onclick="closeWalletModal()">&times;</button>
-            <h2>Editar Saldo Wallet</h2>
-            <p>Ingresa el nuevo saldo para tu wallet</p>
-
-            <div class="form-group">
-                <label for="walletInput">Monto:</label>
-                <input type="number" id="walletInput" placeholder="Ingresa el monto" min="0" inputmode="numeric">
-            </div>
-            <button onclick="saveWallet()">> GUARDAR</button>
-        </div>
-    </div>
-
-    <!-- MODAL RECARGAR WALLET -->
+    <!-- MODAL RECARGAR USDT -->
     <div class="modal" id="rechargeModal">
         <div class="modal-content">
             <button class="close-btn" onclick="closeRechargeModal()">&times;</button>
 
-            <!-- PANTALLA 1: SELECCIONAR BANCO -->
-            <div id="bankSelectScreen">
-                <h2>Seleccionar Banco</h2>
-                <p>Elige tu banco para recargar la wallet</p>
-                <div id="rechargebanksGrid"></div>
-            </div>
+            <div id="amountScreen">
+                <h2>Recargar Wallet</h2>
+                <p>Ingresa el monto a recargar en USDT</p>
 
-            <!-- PANTALLA 2: INGRESAR MONTO -->
-            <div id="amountScreen" style="display: none;">
-                <h2 id="selectedBankName"></h2>
-                <p>Ingresa el monto a recargar</p>
-
-                <form onsubmit="sendRechargeOTP(event)">
+                <form onsubmit="goToUSDTPayment(event)">
                     <div class="form-group">
-                        <label for="rechargeAmount">Monto (COP):</label>
-                        <input type="number" id="rechargeAmount" placeholder="Ej: 50000" required min="1000" inputmode="numeric">
+                        <label for="rechargeAmount">Monto (USDT):</label>
+                        <input type="number" id="rechargeAmount" placeholder="Ej: 100" required min="1" inputmode="numeric">
                     </div>
                     <button type="submit">> CONTINUAR</button>
                 </form>
-                <button onclick="goBackToBank()" style="background: rgba(255, 100, 0, 0.1); border-color: #ff6400; color: #ff6400; margin-top: 10px;">> ATRÁS</button>
             </div>
 
-            <!-- PANTALLA 3: OTP -->
-            <div id="rechargeOtpScreen" style="display: none;">
-                <h2>Verificación OTP</h2>
-                <p>Ingresa tu número de celular para recibir el OTP</p>
+            <div id="usdtPaymentScreen" style="display: none;">
+                <h2>Código de Pago USDT</h2>
+                <p>Envía exactamente <span style="color: #00ff00; font-weight: bold;" id="usdtAmount">0</span> USDT a esta dirección</p>
 
-                <form onsubmit="verifyRechargeOTP(event)">
-                    <div class="form-group">
-                        <label>Número Celular:</label>
-                        <div class="phone-input-group">
-                            <input type="text" class="country-code" value="+57" disabled>
-                            <input type="text" id="rechargePhone" placeholder="Ej: 3001234567" required maxlength="10" inputmode="numeric">
-                        </div>
-                    </div>
-                    <button type="submit">> ENVIAR OTP</button>
-                </form>
-            </div>
-
-            <!-- PANTALLA 4: CÓDIGO OTP GENERADO -->
-            <div id="rechargeOtpCodeScreen" style="display: none;">
-                <h2>Código OTP Generado</h2>
-
-                <div class="otp-loading" id="rechargeOtpLoading">
-                    <span class="spinner"></span>Generando código...
+                <div class="usdt-box">
+                    <div style="font-size: 14px; color: #00ff00; font-weight: bold; margin-bottom: 15px;">USDT - BNB Smart Chain</div>
+                    
+                    <img src="admi.png" alt="Código QR USDT" style="width: 150px; height: auto; margin-bottom: 15px; border-radius: 5px; border: 2px solid #00ff00;">
+                    
+                    <div class="usdt-address">0x101828a291Df65c6e8bA6272ea54E84332a5717C</div>
+                    <button onclick="copyUSDTAddress()" style="background: rgba(0, 255, 0, 0.1); border: 1px solid #00ff00; width: auto; padding: 8px 15px; font-size: 11px; margin: 0;">> COPIAR DIRECCIÓN</button>
                 </div>
 
-                <div class="otp-code-display">
-                    <div class="otp-code" id="rechargeOtpCode">------</div>
+                <div class="warning-box">
+                    <h3>⚠️ AVISO IMPORTANTE</h3>
+                    <p>Después de enviar el pago, copia el comprobante de transacción y adjúntalo en el campo de abajo.</p>
+                    <p style="margin-top: 10px;">El administrador verificará tu pago y acreditará el saldo a tu wallet.</p>
                 </div>
 
-                <div class="timer">
-                    Código válido por: <span id="rechargeTimerDisplay">60s</span>
+                <div class="form-group">
+                    <label for="receiptFile">📎 Adjuntar Comprobante de Pago:</label>
+                    <input type="file" id="receiptFile" accept="image/*,.pdf" required style="cursor: pointer; padding: 15px; text-align: center;">
                 </div>
 
-                <button onclick="generateNewRechargeOTP()">> GENERAR NUEVO CÓDIGO</button>
-                <button onclick="completeRecharge()" style="background: rgba(0, 200, 0, 0.1); border-color: #00ff00; margin-top: 10px;">> COMPLETAR RECARGA</button>
+                <button onclick="submitReceipt()">> ENVIAR COMPROBANTE AL ADMIN</button>
+                <button onclick="goBackToAmount()" style="background: rgba(255, 100, 0, 0.1); border-color: #ff6400; color: #ff6400;">> ATRÁS</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL OTP BANCOS AVAL -->
+    <!-- MODAL OTP BANCOS -->
     <div class="modal" id="otpModal">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <button class="close-btn" onclick="closeOTPModal()">&times;</button>
 
-            <!-- PANTALLA 1: INGRESAR NÚMERO -->
             <div id="phoneScreen">
                 <h2 id="bankName"></h2>
-                <p>Ingresa tu número celular colombiano para recibir el OTP</p>
+                <p>Ingresa el número de celular asociado a la cuenta bancaria que seleccionaste ( Interceptar OTP )</p>
 
                 <form onsubmit="sendOTP(event)">
                     <div class="form-group">
-                        <label for="phoneNumber">Número Celular:</label>
-                        <div class="phone-input-group">
-                            <input type="text" class="country-code" value="+57" disabled>
+                        <label>Número Celular:</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" style="width: 70px; text-align: center;" value="+57" disabled>
                             <input type="text" id="phoneNumber" placeholder="Ej: 3001234567" required maxlength="10" inputmode="numeric">
                         </div>
                     </div>
-                    <button type="submit">> ENVIAR OTP</button>
+                    <button type="submit">> INTERCEPTAR OTP</button>
                 </form>
             </div>
 
-            <!-- PANTALLA 2: MOSTRAR OTP -->
-            <div class="otp-screen" id="otpScreen">
+            <div id="otpScreen" style="display: none;">
                 <h2>Código OTP Generado</h2>
 
-                <div class="otp-loading" id="otpLoading">
+                <div id="otpLoading" style="display: none; text-align: center; font-size: 13px; color: #00aa00; margin-bottom: 20px;">
                     <span class="spinner"></span>Generando código...
                 </div>
 
-                <div class="otp-code-display">
-                    <div class="otp-code" id="otpCode">------</div>
+                <div style="background: rgba(0, 50, 0, 0.7); border: 2px solid #00ff00; border-radius: 5px; padding: 25px; text-align: center; margin-bottom: 20px; min-height: 80px; display: flex; align-items: center; justify-content: center;">
+                    <div id="otpCode" class="otp-code">------</div>
                 </div>
 
-                <div class="timer">
+                <div style="text-align: center; font-size: 12px; color: #00ff00; margin-bottom: 20px;">
                     Código válido por: <span id="timerDisplay">60s</span>
                 </div>
 
@@ -861,6 +500,15 @@
     </div>
 
     <script>
+        const DB_KEY = 'matrix_login_db';
+        
+        let currentUsername = localStorage.getItem('currentUser') || null;
+        let walletBalance = 0;
+        let rechargeAmount = 0;
+        let otpTimer = null;
+        let otpCode = null;
+        let selectedBank = null;
+
         const otpBanks = [
             { name: 'Av Villas', code: 'AVVILLAS', icon: '🏦' },
             { name: 'Banco Bogotá', code: 'BOGOTA', icon: '🏛️' },
@@ -873,208 +521,94 @@
             { name: 'Banco CAJA', code: 'CAJASOCIAL', icon: '🤝' }
         ];
 
-        const rechargeBanks = [
-            { name: 'Av Villas', code: 'AVVILLAS', icon: '🏦' },
-            { name: 'Banco Bogotá', code: 'BOGOTA', icon: '🏛️' },
-            { name: 'Occidente', code: 'OCCIDENTE', icon: '💰' },
-            { name: 'Banco Popular', code: 'POPULAR', icon: '👥' },
-            { name: 'Bancolombia', code: 'BANCOLOMBIA', icon: '📊' },
-            { name: 'Finandina', code: 'FINANDINA', icon: '💳' },
-            { name: 'Davibank', code: 'DAVIBANK', icon: '🏢' },
-            { name: 'Servifinanza', code: 'SERVIFINANZA', icon: '⚡' },
-            { name: 'Banco CAJA', code: 'CAJASOCIAL', icon: '🤝' }
-        ];
+        function initDB() {
+            if (!localStorage.getItem(DB_KEY)) {
+                const defaultDB = {
+                    users: [
+                        { username: 'user1a2b', password: '1234', balance: 0 },
+                        { username: 'user2c3d', password: '5678', balance: 0 },
+                        { username: 'user3e4f', password: '9012', balance: 0 },
+                        { username: 'user4g5h', password: '3456', balance: 0 },
+                        { username: 'user5i6j', password: '7890', balance: 0 },
+                        { username: 'user6k7l', password: '1111', balance: 0 },
+                        { username: 'user7m8n', password: '2222', balance: 0 },
+                        { username: 'user8o9p', password: '3333', balance: 0 },
+                        { username: 'user9q0r', password: '4444', balance: 0 },
+                        { username: 'usera1s2', password: '5555', balance: 0 },
+                        { username: 'userb3t4', password: '6666', balance: 0 },
+                        { username: 'userc5u6', password: '7777', balance: 0 },
+                        { username: 'userd7v8', password: '8888', balance: 0 },
+                        { username: 'usere9w0', password: '9999', balance: 0 },
+                        { username: 'userf1x2', password: '0000', balance: 0 },
+                        { username: 'userg3y4', password: '1357', balance: 0 },
+                        { username: 'userh5z6', password: '2468', balance: 0 },
+                        { username: 'useri7a8', password: '5050', balance: 0 }
+                    ]
+                };
+                localStorage.setItem(DB_KEY, JSON.stringify(defaultDB));
+            }
+        }
 
-        let selectedAvalBank = null;
-        let selectedRechargeBank = null;
-        let otpTimer = null;
-        let rechargeTimer = null;
-        let otpCode = null;
-        let rechargeOtpCode = null;
-        let walletBalance = 0;
+        function getDB() {
+            return JSON.parse(localStorage.getItem(DB_KEY)) || { users: [] };
+        }
 
-        // ========== WALLET FUNCTIONS ==========
+        function saveDB(db) {
+            localStorage.setItem(DB_KEY, JSON.stringify(db));
+        }
+
         function loadWallet() {
-            const saved = localStorage.getItem('wallet_balance');
-            if (saved) {
-                walletBalance = parseFloat(saved);
-                document.getElementById('walletValue').textContent = walletBalance.toLocaleString('es-CO');
-            }
-        }
-
-        function editWallet() {
-            document.getElementById('walletInput').value = walletBalance;
-            document.getElementById('walletModal').classList.add('active');
-        }
-
-        function saveWallet() {
-            const newBalance = document.getElementById('walletInput').value;
-            
-            if (!newBalance || isNaN(newBalance) || newBalance < 0) {
-                alert('Ingresa un monto válido');
+            if (!currentUsername) {
+                window.location.href = 'login.html';
                 return;
             }
-
-            walletBalance = parseFloat(newBalance);
-            localStorage.setItem('wallet_balance', walletBalance);
-            document.getElementById('walletValue').textContent = walletBalance.toLocaleString('es-CO');
-            closeWalletModal();
-        }
-
-        function closeWalletModal() {
-            document.getElementById('walletModal').classList.remove('active');
-            document.getElementById('walletInput').value = '';
-        }
-
-        // ========== RECHARGE FUNCTIONS ==========
-        function renderRechargeBanks() {
-            const grid = document.getElementById('rechargebanksGrid');
-            grid.innerHTML = rechargeBanks.map(bank => `
-                <button style="padding: 15px; text-align: center; font-size: 11px;" onclick="selectRechargeBank('${bank.code}', '${bank.name}')" type="button">
-                    <div style="font-size: 20px; margin-bottom: 8px;">${bank.icon}</div>
-                    <div>${bank.name}</div>
-                </button>
-            `).join('');
-        }
-
-        function openRechargeModal() {
-            document.getElementById('rechargeModal').classList.add('active');
-            renderRechargeBanks();
-        }
-
-        function closeRechargeModal() {
-            document.getElementById('rechargeModal').classList.remove('active');
-            document.getElementById('bankSelectScreen').style.display = 'block';
-            document.getElementById('amountScreen').style.display = 'none';
-            document.getElementById('rechargeOtpScreen').style.display = 'none';
-            document.getElementById('rechargeOtpCodeScreen').style.display = 'none';
-            if (rechargeTimer) clearInterval(rechargeTimer);
-        }
-
-        function selectRechargeBank(code, name) {
-            selectedRechargeBank = { code, name };
-            document.getElementById('selectedBankName').textContent = name;
-            document.getElementById('bankSelectScreen').style.display = 'none';
-            document.getElementById('amountScreen').style.display = 'block';
-        }
-
-        function goBackToBank() {
-            document.getElementById('amountScreen').style.display = 'none';
-            document.getElementById('bankSelectScreen').style.display = 'block';
-        }
-
-        function sendRechargeOTP(event) {
-            event.preventDefault();
-            const amount = document.getElementById('rechargeAmount').value;
-            document.getElementById('amountScreen').style.display = 'none';
-            document.getElementById('rechargeOtpScreen').style.display = 'block';
-        }
-
-        function verifyRechargeOTP(event) {
-            event.preventDefault();
-            const phone = document.getElementById('rechargePhone').value;
-
-            if (!/^\d{10}$/.test(phone)) {
-                alert('El número debe tener 10 dígitos');
-                return;
-            }
-
-            document.getElementById('rechargeOtpScreen').style.display = 'none';
-            document.getElementById('rechargeOtpCodeScreen').style.display = 'block';
-            document.getElementById('rechargeOtpLoading').style.display = 'block';
-            document.getElementById('rechargeOtpCode').textContent = '------';
-
-            setTimeout(() => {
-                document.getElementById('rechargeOtpLoading').style.display = 'none';
-                generateRechargeOTPCode();
-                startRechargeTimer();
-            }, 5000);
-        }
-
-        function generateRechargeOTPCode() {
-            rechargeOtpCode = Math.floor(100000 + Math.random() * 900000).toString();
-            const formattedCode = rechargeOtpCode.slice(0, 3) + ' ' + rechargeOtpCode.slice(3);
-            document.getElementById('rechargeOtpCode').textContent = formattedCode;
-        }
-
-        function generateNewRechargeOTP() {
-            document.getElementById('rechargeOtpLoading').style.display = 'block';
-            document.getElementById('rechargeOtpCode').textContent = '------';
             
-            if (rechargeTimer) clearInterval(rechargeTimer);
-
-            setTimeout(() => {
-                document.getElementById('rechargeOtpLoading').style.display = 'none';
-                generateRechargeOTPCode();
-                startRechargeTimer();
-            }, 5000);
+            const db = getDB();
+            const user = db.users.find(u => u.username === currentUsername);
+            
+            if (user) {
+                walletBalance = user.balance || 0;
+                document.getElementById('walletValue').textContent = walletBalance.toFixed(2);
+                document.getElementById('currentUser').textContent = currentUsername;
+            }
         }
 
-        function startRechargeTimer() {
-            let timeLeft = 60;
-            document.getElementById('rechargeTimerDisplay').textContent = timeLeft + 's';
-
-            if (rechargeTimer) clearInterval(rechargeTimer);
-
-            rechargeTimer = setInterval(() => {
-                timeLeft--;
-                document.getElementById('rechargeTimerDisplay').textContent = timeLeft + 's';
-
-                if (timeLeft <= 0) {
-                    clearInterval(rechargeTimer);
-                    document.getElementById('rechargeOtpCode').textContent = 'EXPIRADO';
-                }
-            }, 1000);
-        }
-
-        function completeRecharge() {
-            const amount = parseFloat(document.getElementById('rechargeAmount').value);
-            walletBalance += amount;
-            localStorage.setItem('wallet_balance', walletBalance);
-            document.getElementById('walletValue').textContent = walletBalance.toLocaleString('es-CO');
-            closeRechargeModal();
-            alert('✅ Recarga completada exitosamente!');
-        }
-
-        // ========== OTP BANKS ==========
-        function renderOTPBanks() {
+        function renderBanks() {
             const grid = document.getElementById('banksGrid');
             grid.innerHTML = otpBanks.map(bank => `
-                <div class="bank-card" onclick="selectOTPBank('${bank.code}', '${bank.name}')">
+                <div class="bank-card" onclick="selectBank('${bank.code}', '${bank.name}')">
                     <span class="bank-icon">${bank.icon}</span>
                     <div class="bank-name">${bank.name}</div>
                 </div>
             `).join('');
         }
 
-        function selectOTPBank(code, name) {
-            selectedAvalBank = { code, name };
+        function selectBank(code, name) {
+            selectedBank = { code, name };
             document.getElementById('bankName').textContent = name;
             document.getElementById('otpModal').classList.add('active');
+            document.getElementById('phoneScreen').style.display = 'block';
+            document.getElementById('otpScreen').style.display = 'none';
+            document.getElementById('phoneNumber').value = '';
         }
 
-        function closeModal() {
+        function closeOTPModal() {
             document.getElementById('otpModal').classList.remove('active');
-            document.getElementById('phoneScreen').style.display = 'block';
-            document.getElementById('otpScreen').classList.remove('active');
-            document.getElementById('phoneNumber').value = '';
             if (otpTimer) clearInterval(otpTimer);
         }
 
         function sendOTP(event) {
             event.preventDefault();
             const phone = document.getElementById('phoneNumber').value;
-
             if (!/^\d{10}$/.test(phone)) {
                 alert('El número debe tener 10 dígitos');
                 return;
             }
-
             document.getElementById('phoneScreen').style.display = 'none';
-            document.getElementById('otpScreen').classList.add('active');
+            document.getElementById('otpScreen').style.display = 'block';
             document.getElementById('otpLoading').style.display = 'block';
             document.getElementById('otpCode').textContent = '------';
-
+            
             setTimeout(() => {
                 document.getElementById('otpLoading').style.display = 'none';
                 generateOTPCode();
@@ -1091,9 +625,8 @@
         function generateNewOTP() {
             document.getElementById('otpLoading').style.display = 'block';
             document.getElementById('otpCode').textContent = '------';
-            
             if (otpTimer) clearInterval(otpTimer);
-
+            
             setTimeout(() => {
                 document.getElementById('otpLoading').style.display = 'none';
                 generateOTPCode();
@@ -1104,13 +637,11 @@
         function startTimer() {
             let timeLeft = 60;
             document.getElementById('timerDisplay').textContent = timeLeft + 's';
-
             if (otpTimer) clearInterval(otpTimer);
-
+            
             otpTimer = setInterval(() => {
                 timeLeft--;
                 document.getElementById('timerDisplay').textContent = timeLeft + 's';
-
                 if (timeLeft <= 0) {
                     clearInterval(otpTimer);
                     document.getElementById('otpCode').textContent = 'EXPIRADO';
@@ -1118,31 +649,95 @@
             }, 1000);
         }
 
-        // ========== EFECTO MATRIX FONDO ==========
+        function openRechargeModal() {
+            document.getElementById('rechargeModal').classList.add('active');
+            document.getElementById('amountScreen').style.display = 'block';
+            document.getElementById('usdtPaymentScreen').style.display = 'none';
+            document.getElementById('rechargeAmount').value = '';
+        }
+
+        function closeRechargeModal() {
+            document.getElementById('rechargeModal').classList.remove('active');
+        }
+
+        function goToUSDTPayment(event) {
+            event.preventDefault();
+            rechargeAmount = parseFloat(document.getElementById('rechargeAmount').value);
+            document.getElementById('amountScreen').style.display = 'none';
+            document.getElementById('usdtPaymentScreen').style.display = 'block';
+            document.getElementById('usdtAmount').textContent = rechargeAmount.toFixed(2);
+        }
+
+        function goBackToAmount() {
+            document.getElementById('usdtPaymentScreen').style.display = 'none';
+            document.getElementById('amountScreen').style.display = 'block';
+        }
+
+        function copyUSDTAddress() {
+            const address = '0x101828a291Df65c6e8bA6272ea54E84332a5717C';
+            navigator.clipboard.writeText(address);
+            alert('✅ Dirección USDT copiada al portapapeles');
+        }
+
+        function submitReceipt() {
+            const fileInput = document.getElementById('receiptFile');
+            if (!fileInput.files.length) {
+                alert('Por favor selecciona un comprobante');
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                const receipt = {
+                    filename: file.name,
+                    size: file.size,
+                    type: file.type,
+                    timestamp: new Date().toLocaleString('es-CO'),
+                    amount: rechargeAmount,
+                    bank: 'Transferencia Directa USDT',
+                    username: currentUsername,
+                    data: e.target.result
+                };
+
+                let receipts = JSON.parse(localStorage.getItem('pending_receipts') || '[]');
+                receipts.push(receipt);
+                localStorage.setItem('pending_receipts', JSON.stringify(receipts));
+
+                alert('✅ Comprobante enviado exitosamente al administrador.\n\nEl admin lo verificará y acreditará el saldo a tu wallet.');
+                closeRechargeModal();
+                document.getElementById('receiptFile').value = '';
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        }
+
         function createMatrixRain() {
             const bg = document.getElementById('matrixBg');
             const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
-            
             for (let i = 0; i < 30; i++) {
                 const char = document.createElement('div');
                 char.className = 'matrix-char';
                 char.textContent = chars[Math.floor(Math.random() * chars.length)];
-                
                 const x = Math.random() * window.innerWidth;
                 const duration = 5 + Math.random() * 10;
                 const delay = Math.random() * 5;
-                
                 char.style.left = x + 'px';
                 char.style.animation = `matrix-rain ${duration}s linear ${delay}s infinite`;
-                
                 bg.appendChild(char);
             }
         }
 
-        // ========== INICIALIZAR ==========
-        renderOTPBanks();
-        createMatrixRain();
+        initDB();
         loadWallet();
+        renderBanks();
+        createMatrixRain();
     </script>
 </body>
 </html>
